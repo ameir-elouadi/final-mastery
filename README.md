@@ -1,7 +1,7 @@
 # Album Store (ChaosArena v1-album-store)
 
 Go service on ECS Fargate behind an ALB, with metadata in DynamoDB and photo files in S3.
-The contract is in [album-store.openapi.yaml](album-store.openapi.yaml).
+The contract is in [album-store.openapi.yaml](album-store.openapi.yaml) and the report is in [REPORT.md](REPORT.md).
 
 ## How it works
 
