@@ -1,0 +1,15 @@
+# Local stand-ins for DynamoDB and S3. See run-local.sh.
+name: album-store-local
+services:
+  dynamodb:
+    image: amazon/dynamodb-local
+    command: -jar DynamoDBLocal.jar -sharedDb -inMemory
+    ports: ["127.0.0.1:18000:8000"]
+  s3:
+    image: versity/versitygw
+    command: --health /health posix /data
+    environment: { ROOT_ACCESS_KEY: localtest, ROOT_SECRET_KEY: localtest, VGW_REGION: us-west-2 }
+    volumes: [s3-data:/data]
+    ports: ["127.0.0.1:19000:7070"]
+volumes:
+  s3-data:
